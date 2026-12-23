@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sprout Station</title>
+<meta name="claude:search" content="A retro-futuristic demo of Sprout Station, a plant-watering gadget. It has a landing section and a main screen with a large water button and empty, loading, finished and failed screens.">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#a9e4dc;--card:#fdfbef;--ink:#123c46;--hot:#d92f3c;--sun:#ffc43d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e2a33;--card:#17414b;--ink:#eafff8;--hot:#ff6b6f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.5 Nunito,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:30rem;margin:auto;padding:1rem;text-align:center}h1,h2{font-family:Audiowide,sans-serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2rem,10vw,3rem);margin:1.5rem 0 .5rem}h2{font-size:1.3rem;margin:.5rem 0}
+.orbit{width:11rem;height:11rem;margin:1.5rem auto;border-radius:50%;background:var(--sun);display:grid;place-items:center;position:relative}
+.orbit:before{content:"";position:absolute;width:15rem;height:4.5rem;border:3px solid var(--ink);border-radius:50%;transform:rotate(-18deg)}
+.orbit span{font-size:5rem}
+.btn{font:400 1rem Audiowide,sans-serif;background:var(--sun);color:#123c46;border:3px solid #123c46;border-radius:1rem;padding:.8rem 1.3rem;box-shadow:4px 4px 0 #123c46;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #123c46}.btn:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.tv{background:var(--card);border:6px solid var(--ink);border-radius:3rem;padding:1.5rem 1rem;min-height:18rem;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.big{font:3.5rem Audiowide,sans-serif}.load .big{animation:p 1s ease-in-out infinite alternate}@keyframes p{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.load .big{animation:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1rem 0}
+.tabs button{font:inherit;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:2rem;padding:.3rem .8rem;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#water{width:100%;font-size:1.5rem;padding:1.4rem;margin:1rem 0 2rem;background:var(--hot);color:var(--card);border-radius:4rem;box-shadow:0 8px 0 #123c46}
+</style></head><body><main>
+<h1>Sprout Station</h1><p>A pocket-sized gadget that checks your plant’s soil and tells you when it needs water.</p>
+<div class="orbit" aria-hidden="true"><span>🌱</span></div>
+<a class="btn" href="#home">Meet your plant</a>
+<section id="home" style="padding-top:2rem"><h2>Main screen</h2><p>Demo data. Tap to preview each screen.</p>
+<div class="tabs" id="tabs"></div><div class="tv" id="view" aria-live="polite"></div>
+<button class="btn" id="water">WATER NOW</button></section></main>
+<script>
+const s=(b,h,p,x="")=>`<div class="big">${b}</div><h2>${h}</h2><p>${p}</p>${x}`,go=n=>`<button class="btn" data-go="${n}">`;
+const S={
+Empty:s("🪴","No plant yet","Push the probe into the soil, then connect.",go("Loading")+"Connect probe</button>"),
+Loading:s("• • •","Reading the soil","Hold the probe still."),
+Finished:s("68%","Your plant is happy","The soil is moist. No water needed today."),
+Failed:s("✕","No reading","Check the probe cable, then retry.",go("Loading")+"Try again</button>")};
+const v=document.getElementById("view"),t=document.getElementById("tabs");let timer;
+function show(n,html){clearTimeout(timer);v.innerHTML=html||S[n];v.classList.toggle("load",n=="Loading");
+[...t.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==n))}
+function load(done){show("Loading");timer=setTimeout(done,1800)}
+for(const n in S){const b=document.createElement("button");b.textContent=n;b.onclick=()=>show(n);t.append(b)}
+v.onclick=e=>{if(e.target.dataset.go)load(()=>show("Finished"))};
+document.getElementById("water").onclick=()=>{load(()=>show("Finished",s("💧","Watering done","Demo only: no pump is connected.")));v.scrollIntoView({block:"center"})};
+show("Empty");
+</script></body></html>
